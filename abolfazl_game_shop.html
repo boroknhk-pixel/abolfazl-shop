@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ابوالفضل شاپ | بازی‌های PS5</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#f4f6fb;font-family:Tahoma,Arial,sans-serif}
+header,footer{background:#080d19;padding:18px}.wrap{max-width:1100px;margin:auto;padding:0 16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:24px;font-weight:bold}.brand span{color:#7894ff}
+.cart{font:inherit;background:#7894ff;color:#071027;border:0;padding:11px 14px;border-radius:10px;cursor:pointer;font-weight:bold}
+.hero{margin:22px 0;background:linear-gradient(120deg,#172653,#344f9c);padding:28px;border-radius:18px}.hero h1{margin:0 0 10px}.hero p{color:#e0e7ff;line-height:2;margin:0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}input,select{font:inherit;padding:11px;border-radius:10px;border:1px solid #34415f;background:#151d32;color:white}#q{flex:1;min-width:200px}
+.filters{display:flex;gap:7px;flex-wrap:wrap}.filters button{font:inherit;background:#202b45;color:#ddd;border:0;border-radius:20px;padding:9px 12px;cursor:pointer}.filters button.active{background:#7894ff;color:#071027}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:15px 0 30px}.card{background:#151d32;border:1px solid #2a3652;border-radius:15px;padding:12px}.pic{height:125px;background:#202b45;border-radius:10px;display:grid;place-items:center;font-size:55px}.tag{font-size:11px;color:#c4d0ff;margin-top:10px;display:inline-block}.card h3{font-size:14px;min-height:34px}.desc{font-size:12px;color:#aab5ca;min-height:32px;line-height:1.7}.row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:12px}.price{font-size:12px;font-weight:bold}.add{font:inherit;font-size:11px;padding:9px 10px;border:0;border-radius:9px;background:#7894ff;color:#071027;cursor:pointer}
+.note{padding:13px;background:#171f34;border-radius:10px;color:#aab5ca;font-size:12px;line-height:2;margin:20px 0 28px}
+.modalback{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal{width:min(420px,100%);background:#151d32;border:1px solid #405071;border-radius:17px;padding:20px;box-shadow:0 20px 70px #0008}.modal h2{margin:0 0 8px}.modal p{color:#b9c4d8;font-size:13px;line-height:1.8}.choices{display:grid;gap:9px;margin:16px 0}.choice{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#202b45;padding:12px;border-radius:10px;cursor:pointer}.choice input{accent-color:#7894ff}.actions{display:flex;gap:8px}.actions button{flex:1;font:inherit;padding:11px;border:0;border-radius:9px;cursor:pointer}.confirm{background:#7894ff;color:#071027}.cancel{background:#303b53;color:white}
+footer{color:#aab5ca;font-size:12px;line-height:2}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:420px){.grid{gap:8px}.card{padding:8px}.pic{height:100px}.price{font-size:10px}}
+</style></head>
+<body>
+<header><div class="wrap top"><div class="brand">ابوالفضل <span>شاپ</span></div><button class="cart" onclick="showCart()">🛒 سبد خرید (<span id="count">۰</span>)</button></div></header>
+<main class="wrap">
+<section class="hero"><h1>فروشگاه بازی‌های PS5 🎮</h1><p>بازی موردنظرت رو پیدا کن و ظرفیت دلخواهت رو انتخاب کن.</p></section>
+<div class="tools"><input id="q" placeholder="جست‌وجوی نام بازی..." oninput="render()"><div class="filters"><button class="active" data-c="همه">همه بازی‌ها</button><button data-c="اکشن">اکشن</button><button data-c="ورزشی">ورزشی</button><button data-c="ماجراجویی">ماجراجویی</button><button data-c="مسابقه‌ای">مسابقه‌ای</button><button data-c="آنلاین">آنلاین</button></div></div>
+<h2>بازی‌های پلی‌استیشن ۵</h2><section class="grid" id="grid"></section>
+<div class="note">این فروشگاه فعلاً نمونه نمایشی است. نام بازی‌ها برای نمایش کاتالوگ آمده‌اند؛ قیمت، موجودی و امکان ارائه ظرفیت‌ها باید پیش از فروش واقعی بررسی و تکمیل شوند. خرید اکانت اشتراکی ممکن است با قوانین حساب و کنسول سازگار نباشد؛ قبل از پرداخت شرایط فروشنده را بررسی کن.</div>
+</main>
+<footer><div class="wrap">ابوالفضل شاپ · فروشگاه بازی‌های PS5<br>نسخه آزمایشی؛ پرداخت آنلاین فعال نیست.</div></footer>
+<div class="modalback" id="back"><div class="modal"><h2 id="chosen">انتخاب ظرفیت</h2><p>ظرفیت موردنظرت رو انتخاب کن:</p><div class="choices">
+<label class="choice"><span><input type="radio" name="capacity" value="ظرفیت ۱"> ظرفیت ۱</span><small>غیرقابل استفاده هم‌زمان طبق شرایط فروشنده</small></label>
+<label class="choice"><span><input type="radio" name="capacity" value="ظرفیت ۲"> ظرفیت ۲</span><small>بازی روی اکانت شخصی طبق شرایط فروشنده</small></label>
+<label class="choice"><span><input type="radio" name="capacity" value="ظرفیت ۳"> ظرفیت ۳</span><small>نیازمند اتصال طبق شرایط فروشنده</small></label>
+</div><div class="actions"><button class="confirm" onclick="confirmAdd()">افزودن به سبد</button><button class="cancel" onclick="closeModal()">انصراف</button></div></div></div>
+<script>
+const games=[
+["Astro Bot","ماجراجویی","🤖","پلتفرمر و ماجراجویی","۲٬۸۰۰٬۰۰۰"],
+["Marvel’s Spider-Man 2","اکشن","🕷️","اکشن جهان‌باز","۴٬۲۰۰٬۰۰۰"],
+["God of War Ragnarök","اکشن","⚔️","اکشن و داستانی","۳٬۸۰۰٬۰۰۰"],
+["The Last of Us Part I","ماجراجویی","🍄","داستانی و ماجراجویی","۳٬۵۰۰٬۰۰۰"],
+["The Last of Us Part II Remastered","ماجراجویی","🌿","داستانی","۳٬۹۰۰٬۰۰۰"],
+["Ghost of Yōtei","اکشن","🗡️","اکشن و ماجراجویی","قیمت نامشخص"],
+["Ghost of Tsushima Director’s Cut","اکشن","⛩️","جهان‌باز و سامورایی","۳٬۲۰۰٬۰۰۰"],
+["Horizon Forbidden West","ماجراجویی","🏹","جهان‌باز","۲٬۹۰۰٬۰۰۰"],
+["Horizon Zero Dawn Remastered","ماجراجویی","🤖","اکشن و نقش‌آفرینی","۲٬۷۰۰٬۰۰۰"],
+["Gran Turismo 7","مسابقه‌ای","🏎️","شبیه‌ساز رانندگی","۳٬۴۰۰٬۰۰۰"],
+["EA SPORTS FC 26","ورزشی","⚽","فوتبال","قیمت نامشخص"],
+["NBA 2K26","ورزشی","🏀","بسکتبال","قیمت نامشخص"],
+["Mortal Kombat 1","اکشن","🥊","مبارزه‌ای","۲٬۶۰۰٬۰۰۰"],
+["Tekken 8","اکشن","👊","مبارزه‌ای","۲٬۸۰۰٬۰۰۰"],
+["Call of Duty: Black Ops 7","آنلاین","🎯","اکشن و چندنفره","قیمت نامشخص"],
+["Call of Duty: Modern Warfare III","آنلاین","🎖️","اکشن و چندنفره","۲٬۹۰۰٬۰۰۰"],
+["Battlefield 6","آنلاین","💥","اکشن و چندنفره","قیمت نامشخص"],
+["Assassin’s Creed Shadows","اکشن","🥷","جهان‌باز و مخفی‌کاری","۳٬۹۰۰٬۰۰۰"],
+["Assassin’s Creed Mirage","اکشن","🦅","اکشن و مخفی‌کاری","۲٬۵۰۰٬۰۰۰"],
+["Cyberpunk 2077 Ultimate Edition","ماجراجویی","🌃","نقش‌آفرینی جهان‌باز","۳٬۶۰۰٬۰۰۰"],
+["Elden Ring","اکشن","🐉","نقش‌آفرینی و چالش‌برانگیز","۳٬۳۰۰٬۰۰۰"],
+["Black Myth: Wukong","اکشن","🐒","اکشن و نقش‌آفرینی","۳٬۸۰۰٬۰۰۰"],
+["Red Dead Redemption 2","ماجراجویی","🤠","جهان‌باز و داستانی","۲٬۷۰۰٬۰۰۰"],
+["Hogwarts Legacy","ماجراجویی","🪄","جهان جادویی","۲٬۴۰۰٬۰۰۰"],
+["It Takes Two","ماجراجویی","🧸","ماجراجویی دونفره","۱٬۹۰۰٬۰۰۰"],
+["The Crew Motorfest","مسابقه‌ای","🚘","مسابقه‌ای جهان‌باز","۲٬۸۰۰٬۰۰۰"],
+["Need for Speed Unbound","مسابقه‌ای","🏁","مسابقه‌ای خیابانی","۲٬۳۰۰٬۰۰۰"],
+["Stellar Blade","اکشن","✨","اکشن ماجراجویی","۳٬۶۰۰٬۰۰۰"],
+["Final Fantasy VII Rebirth","ماجراجویی","🌌","نقش‌آفرینی","۴٬۱۰۰٬۰۰۰"],
+["Death Stranding 2","ماجراجویی","📦","ماجراجویی داستانی","قیمت نامشخص"]
+];
+let category="همه",cart=[],pending=null;
+function render(){let q=document.getElementById("q").value.toLowerCase();let list=games.filter(g=>(category==="همه"||g[1]===category)&&g[0].toLowerCase().includes(q));document.getElementById("grid").innerHTML=list.map((g,i)=>`<article class="card"><div class="pic">${g[2]}</div><span class="tag">${g[1]}</span><h3>${g[0]}</h3><div class="desc">${g[3]}</div><div class="row"><span class="price">${g[4]} تومان</span><button class="add" onclick="openModal('${g[0].replace(/'/g,"\\'")}')">افزودن</button></div></article>`).join("")}
+function openModal(name){pending=name;document.getElementById("chosen").textContent=name;document.querySelectorAll('input[name="capacity"]').forEach(x=>x.checked=false);document.getElementById("back").style.display="flex"}
+function closeModal(){document.getElementById("back").style.display="none"}
+function confirmAdd(){let c=document.querySelector('input[name="capacity"]:checked');if(!c){alert("لطفاً یک ظرفیت انتخاب کن.");return}cart.push(pending+" — "+c.value);document.getElementById("count").textContent=String(cart.length).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);closeModal();alert("به سبد خرید اضافه شد.")}
+function showCart(){alert(cart.length?"سبد خرید:\n"+cart.join("\n"):"سبد خرید خالی است.")}
+document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("active"));b.classList.add("active");category=b.dataset.c;render()});
+render();
+</script></body></html>
